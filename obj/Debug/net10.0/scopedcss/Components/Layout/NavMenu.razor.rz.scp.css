@@ -1,0 +1,30 @@
+
+.site-nav[b-plimpefrh2] {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand[b-plimpefrh2] {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.nav-links[b-plimpefrh2] {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a[b-plimpefrh2] {
+    color: #374151;
+    text-decoration: none;
+}
+
+.nav-links a:hover[b-plimpefrh2] {
+    color: #2563eb;
+}

@@ -1,0 +1,35 @@
+
+.hero[b-g3glh0hkav] {
+    background-color: #eff6ff;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.hero h1[b-g3glh0hkav] {
+    font-size: 2.5rem;
+    color: #1e3a8a;
+    margin-bottom: 1rem;
+}
+
+.hero p[b-g3glh0hkav] {
+    font-size: 1.1rem;
+    color: #4b5563;
+}
+
+.featured-products[b-g3glh0hkav] {
+    padding: 2rem;
+}
+
+.featured-products h2[b-g3glh0hkav] {
+    color: #1f2937;
+    margin-bottom: 1rem;
+}
+
+.empty-products[b-g3glh0hkav] {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    color: #6b7280;
+}
