@@ -211,5 +211,10 @@ C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.genruntimeconfig.cache
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\ref\Marketplace_App.dll
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\Home.razor.rz.scp.css
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\hamzilq22r-{0}-hr440s4gsx-hr440s4gsx.gz
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\xivwosvxxr-{0}-hr440s4gsx-hr440s4gsx.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\Register.razor.rz.scp.css
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.RazorAssemblyInfo.cache
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.RazorAssemblyInfo.cs
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\ezgp2s2tkv-{0}-7j12tfogt8-7j12tfogt8.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\hamzilq22r-{0}-pi1nxtkorm-pi1nxtkorm.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\xivwosvxxr-{0}-pi1nxtkorm-pi1nxtkorm.gz

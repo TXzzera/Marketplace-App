@@ -1,0 +1,105 @@
+@using Microsoft.AspNetCore.Identity
+@using Marketplace_App.Models
+@inject UserManager<ApplicationUser> UserManager
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+@page "/register"
+
+<PageTitle>Register - Right Offer</PageTitle>
+
+<div class="register-container">
+    <h1>Create an Account</h1>
+
+    <p>Join us and start exploring products</p>
+
+    @if (!string.IsNullOrEmpty(statusMessage))
+    {
+        <div class="status-message @(registrationSucceeded ? "success" : "error")">
+         @if (registrationSucceeded)
+            {
+                <span class="success-icon">✓</span>
+            }
+
+            <span>@statusMessage</span>
+        </div>
+    }
+
+    <EditForm Model="@registerModel" OnValidSubmit="@HandleRegister" FormName="RegisterForm">
+    <DataAnnotationsValidator />
+
+    <div class="register-form">
+
+        <div class="form-group">
+            <label>Name</label>
+            <InputText @bind-Value="registerModel.Name"
+                       placeholder="Enter your name" />
+            <ValidationMessage For="@(() => registerModel.Name)" />
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <InputText @bind-Value="registerModel.Email"
+                       placeholder="Enter your email" />
+            <ValidationMessage For="@(() => registerModel.Email)" />
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <InputText type="password"
+                       @bind-Value="registerModel.Password"
+                       placeholder="Create a password" />
+            <ValidationMessage For="@(() => registerModel.Password)" />
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <InputText type="password"
+                       @bind-Value="registerModel.ConfirmPassword"
+                       placeholder="Confirm your password" />
+            <ValidationMessage For="@(() => registerModel.ConfirmPassword)" />
+        </div>
+
+        <button type="submit">Create Account</button>
+
+    </div>
+    </EditForm>
+</div>
+
+@code {
+    private RegisterModel registerModel = new();
+    private string statusMessage = string.Empty;
+
+    private async Task HandleRegister()
+{
+    var user = new ApplicationUser
+    {
+        FullName = registerModel.Name,
+        Email = registerModel.Email,
+        UserName = registerModel.Email
+    };
+
+    var result = await UserManager.CreateAsync(user, registerModel.Password);
+
+    if (result.Succeeded)
+    {
+        await UserManager.AddToRoleAsync(user, "User");
+        registrationSucceeded = true;
+        statusMessage = "Your account has been created successfully!";
+        registerModel = new RegisterModel();
+    }
+    else
+    {
+        registrationSucceeded = false;
+
+        if (result.Errors.Any(error => error.Code == "DuplicateUserName"))
+        {
+            statusMessage = "This email is already registered. Please use another email.";
+        }
+        else
+        {
+            statusMessage = string.Join(" ", result.Errors.Select(error => error.Description));
+        }
+    }
+}
+    private bool registrationSucceeded = false;
+}

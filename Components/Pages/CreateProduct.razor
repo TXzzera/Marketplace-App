@@ -1,0 +1,87 @@
+@page "/products/create"
+@using Marketplace_App.Models
+@using Microsoft.AspNetCore.Authorization
+@using Marketplace_App.Data
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Components.Authorization
+@inject MarketplaceDbContext DbContext
+@inject UserManager<ApplicationUser> UserManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@rendermode InteractiveServer
+@attribute [Authorize]
+
+<h3>Create Product</h3>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <p>@message</p>
+}
+
+<EditForm Model="product" OnValidSubmit="RegisterProduct">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div>
+        <label>Title</label>
+        <InputText @bind-Value="product.Title" />
+    </div>
+
+    <div>
+        <label>Description</label>
+        <InputTextArea @bind-Value="product.Description" />
+    </div>
+
+    <div>
+        <label>Price</label>
+        <InputNumber @bind-Value="product.Price" />
+    </div>
+
+    <div>
+        <label>Category</label>
+        <InputSelect @bind-Value="product.Category">
+            @foreach (var category in Enum.GetValues<ProductCategory>())
+            {
+                <option value="@category">@category</option>
+            }
+        </InputSelect>
+    </div>
+
+    <button type="submit">Publish Product</button>
+</EditForm>
+
+@code {
+    private CreateProductModel product = new();
+
+    private string message = string.Empty;
+
+    private async Task RegisterProduct()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+
+        var currentUser = await UserManager.GetUserAsync(authState.User);
+
+        if (currentUser == null)
+        {
+            message = "You must be logged in to publish a product.";
+            return;
+        }
+
+        var newProduct = new Product
+        {
+            Title = product.Title,
+            Description = product.Description,
+            Price = product.Price,
+            Category = product.Category,
+            SellerId = currentUser.Id
+        };
+
+        DbContext.Products.Add(newProduct);
+
+        await DbContext.SaveChangesAsync();
+
+        message = "Product published successfully!";
+
+        product = new CreateProductModel();
+    }
+}

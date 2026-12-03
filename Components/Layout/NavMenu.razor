@@ -1,9 +1,25 @@
-﻿
+﻿@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Components.Web
+
 <nav class="site-nav">
-    <a class="brand" href="">Right Offer</a>
+    <a class="brand" href="/">Right Offer</a>
 
     <div class="nav-links">
         <NavLink href="" Match="NavLinkMatch.All">Home</NavLink>
         <NavLink href="products">Products</NavLink>
+
+        <AuthorizeView>
+            <Authorized>
+                <form method="post" action="/Account/Logout" class="logout-form">
+                    <AntiforgeryToken />
+                    <button type="submit" class="logout-button">Logout</button>
+                </form>
+            </Authorized>
+
+            <NotAuthorized>
+                <a href="/Account/Login">Login</a>
+                <a href="/register">Register</a>
+            </NotAuthorized>
+        </AuthorizeView>
     </div>
 </nav>

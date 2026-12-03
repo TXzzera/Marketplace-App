@@ -20,11 +20,46 @@
     gap: 2rem;
 }
 
-.nav-links a {
+::deep .nav-links a {
     color: #374151;
-    text-decoration: none;
+    text-decoration: none !important;
+    transition: color 0.2s;
 }
 
-.nav-links a:hover {
+::deep .nav-links a:hover {
     color: #2563eb;
+    text-decoration: none !important;
+}
+
+::deep .nav-links a.active {
+    color: #374151;
+    text-decoration: none !important;
+}
+
+::deep .nav-links a.active:hover {
+    color: #2563eb;
+    text-decoration: none !important;
+}
+
+::deep .nav-links a:focus {
+    text-decoration: none !important;
+}
+
+.logout-form {
+    margin: 0;
+    display: flex;
+}
+
+.logout-button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #374151;
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.logout-button:hover {
+    color: #dc2626;
 }

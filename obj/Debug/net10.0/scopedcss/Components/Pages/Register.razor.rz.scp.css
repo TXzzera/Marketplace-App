@@ -1,0 +1,89 @@
+.register-container[b-dfb346whz5] {
+    max-width: 450px;
+    margin: 3rem auto;
+    padding: 2rem;
+}
+
+.register-container h1[b-dfb346whz5] {
+    color: #1e3a8a;
+    margin-bottom: 0.5rem;
+}
+
+.register-container p[b-dfb346whz5] {
+    color: #6b7280;
+    margin-bottom: 2rem;
+}
+
+.register-form[b-dfb346whz5] {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group[b-dfb346whz5] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group input[b-dfb346whz5] {
+    padding: 0.8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.register-form button[b-dfb346whz5] {
+    padding: 0.9rem;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.status-message[b-dfb346whz5] {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    border-radius: 8px;
+    font-weight: 600;
+    animation: showMessage-b-dfb346whz5 0.3s ease-in-out;
+}
+
+.status-message.success[b-dfb346whz5] {
+    background-color: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+
+.status-message.error[b-dfb346whz5] {
+    background-color: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+}
+
+.success-icon[b-dfb346whz5] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: #16a34a;
+    color: white;
+    font-size: 16px;
+}
+
+@keyframes showMessage-b-dfb346whz5 {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
