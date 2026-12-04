@@ -1,0 +1,97 @@
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Components.Authorization
+@inject UserManager<ApplicationUser> UserManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@attribute [Authorize]
+@rendermode InteractiveServer
+@page "/products/edit/{id:int}"
+@using Marketplace_App.Data
+@using Marketplace_App.Models
+@using Microsoft.EntityFrameworkCore
+@inject MarketplaceDbContext DbContext
+
+<h3>Edit Product</h3>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <p>@message</p>
+}
+
+@if (product == null)
+{
+    <p>Product not found.</p>
+}
+else if (!isAuthorized)
+{
+    <p>You are not authorized to edit this product.</p>
+}
+else
+{
+    <EditForm Model="product" OnValidSubmit="UpdateProduct">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div>
+        <label>Title</label>
+        <InputText @bind-Value="product.Title" />
+    </div>
+
+    <div>
+        <label>Description</label>
+        <InputTextArea @bind-Value="product.Description" />
+    </div>
+
+    <div>
+        <label>Price</label>
+        <InputNumber @bind-Value="product.Price" />
+    </div>
+
+    <div>
+        <label>Category</label>
+        <InputSelect @bind-Value="product.Category">
+            @foreach (var category in Enum.GetValues<ProductCategory>())
+            {
+                <option value="@category">@category</option>
+            }
+        </InputSelect>
+    </div>
+
+    <button type="submit">Update Product</button>
+</EditForm>
+}
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+
+    private Product? product;
+    private bool isAuthorized;
+    private string message = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+
+        var currentUser = await UserManager.GetUserAsync(authState.User);
+
+        product = await DbContext.Products.FirstOrDefaultAsync(p => p.Id == id);
+
+        if (product != null && currentUser != null)
+        {
+            isAuthorized = product.SellerId == currentUser.Id;
+        }
+    }
+
+    private async Task UpdateProduct()
+{
+    if (product == null || !isAuthorized)
+    {
+        return;
+    }
+
+    await DbContext.SaveChangesAsync();
+    message = "Product updated successfully!";
+}
+    
+}

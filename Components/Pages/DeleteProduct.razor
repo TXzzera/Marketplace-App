@@ -1,0 +1,74 @@
+@page "/products/delete/{id:int}"
+@using Marketplace_App.Data
+@using Marketplace_App.Models
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Components.Authorization
+@inject MarketplaceDbContext DbContext
+@inject UserManager<ApplicationUser> UserManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+<h3>Delete Product</h3>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <p>@message</p>
+}
+else if (product == null)
+{
+    <p>Product not found.</p>
+}
+
+else if (!isAuthorized)
+{
+    <p>You are not authorized to delete this product.</p>
+}
+else
+{
+    <p>Are you sure you want to delete this product?</p>
+
+    <h4>@product.Title</h4>
+    <p>@product.Description</p>
+    <p>Price: @product.Price</p>
+
+    <button @onclick="DeleteConfirmed">Delete</button>
+}
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+    private Product? product;
+    private bool isAuthorized;
+    private string message = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+
+        var currentUser = await UserManager.GetUserAsync(authState.User);
+
+        product = await DbContext.Products
+            .FirstOrDefaultAsync(p => p.Id == id);
+
+        if (product != null && currentUser != null)
+        {
+            isAuthorized = product.SellerId == currentUser.Id;
+        }
+    }
+
+    private async Task DeleteConfirmed()
+    {
+        if (product == null || !isAuthorized)
+        {
+            return;
+        }
+
+        DbContext.Products.Remove(product);
+        await DbContext.SaveChangesAsync();
+        product = null;
+        message = "Product deleted successfully!";
+    }
+}

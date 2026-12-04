@@ -1,0 +1,49 @@
+@page "/products"
+@using Marketplace_App.Data
+@using Marketplace_App.Models
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Components.Authorization
+@inject MarketplaceDbContext DbContext
+@inject UserManager<ApplicationUser> UserManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<h3>Products</h3>
+
+@if (products == null)
+{
+    <p>Loading products...</p>
+}
+else if (products.Count == 0)
+{
+    <p>No products available yet.</p>
+}
+else
+{
+    @foreach (var product in products)
+    {
+        <div>
+            <h4>@product.Title</h4>
+            <p>@product.Description</p>
+            <p>Price: @product.Price</p>
+            <p>Category: @product.Category</p>
+        </div>
+
+        @if (currentUser != null && product.SellerId == currentUser.Id)
+        {
+            <a href="/products/edit/@product.Id">Edit</a>
+            <a href="/products/delete/@product.Id">Delete</a>
+        }
+    }
+}
+
+@code {
+    private List<Product>? products;
+    private ApplicationUser? currentUser;
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        currentUser = await UserManager.GetUserAsync(authState.User);
+        products = await DbContext.Products.Include(p => p.Seller).ToListAsync();
+    }
+}

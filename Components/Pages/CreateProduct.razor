@@ -77,11 +77,8 @@
         };
 
         DbContext.Products.Add(newProduct);
-
         await DbContext.SaveChangesAsync();
-
         message = "Product published successfully!";
-
         product = new CreateProductModel();
     }
 }
