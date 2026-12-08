@@ -27,12 +27,15 @@ else
             <p>@product.Description</p>
             <p>Price: @product.Price</p>
             <p>Category: @product.Category</p>
+            @if (currentUser != null && product.SellerId == currentUser.Id)
+            {
+                <p>Status: @product.Status</p>
+            }
         </div>
 
-        @if (currentUser != null && product.SellerId == currentUser.Id)
+        @if (currentUser != null && product.SellerId == currentUser.Id && product.Status == ProductStatus.Pending)
         {
-            <a href="/products/edit/@product.Id">Edit</a>
-            <a href="/products/delete/@product.Id">Delete</a>
+            <p>Status: Pending Approval</p>
         }
     }
 }
@@ -44,6 +47,21 @@ else
     {
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
         currentUser = await UserManager.GetUserAsync(authState.User);
-        products = await DbContext.Products.Include(p => p.Seller).ToListAsync();
+        var query = DbContext.Products.Include(p => p.Seller).AsQueryable();
+
+        if (currentUser != null)
+        {
+            query = query.Where(p =>
+                p.Status == ProductStatus.Approved ||
+                (p.Status == ProductStatus.Pending &&
+                p.SellerId == currentUser.Id));
+        }
+        else
+        {
+            query = query.Where(p =>
+                p.Status == ProductStatus.Approved);
+        }
+
+        products = await query.ToListAsync();
     }
 }

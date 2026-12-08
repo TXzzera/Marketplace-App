@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Marketplace_App")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+517ec33d9e3e1eaf954763d09a4aa1b8412922d6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+20a9ce940150991c0f9cb57a2ead28ba6933e381")]
 [assembly: System.Reflection.AssemblyProductAttribute("Marketplace_App")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Marketplace_App")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

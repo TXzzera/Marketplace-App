@@ -1,23 +1,109 @@
 ﻿@page "/"
+@rendermode InteractiveServer
+@using Marketplace_App.Data
+@using Marketplace_App.Models
+@inject MarketplaceDbContext DbContext
+@using Microsoft.EntityFrameworkCore
 
 <PageTitle>Right Offer - Home</PageTitle>
 
 <section class="hero">
     <h1>Find what you're looking for.</h1>
-
     <p>
-        Discover best offers from independent sellers.
+        Discover the best offers from independent sellers.
     </p>
 </section>
 
 <section class="featured-products">
     <h2>Featured Products</h2>
 
-    <p>
-        Explore Right Offer's featured products. You'll love what you find here.
-    </p>
+    <div class="search-filters">
+        <input type="text"
+            placeholder="Search products..."
+            @bind="searchTerm"
+            @bind:event="oninput" />
 
-    <div class="empty-products">
-        <p>No products available yet.</p>
+        <select @bind="selectedCategory">
+            <option value="">All Categories</option>
+
+            @foreach (var category in Enum.GetValues<ProductCategory>())
+            {
+                <option value="@category">@GetCategoryName(category)</option>
+            }
+            
+        </select>
     </div>
+
+    @if (products == null)
+    {
+        <p>Loading products...</p>
+    }
+    else if (products.Count == 0)
+    {
+        <p>No products available yet.</p>
+    }
+    else if (FilteredProducts.Count == 0)
+    {
+        <p>No products found.</p>
+    }
+    else
+    {
+        @foreach (var product in FilteredProducts)
+        {
+            <div>
+                <h3>@product.Title</h3>
+                <p>@product.Description</p>
+                <p>Price: @product.Price</p>
+                <p>Category: @GetCategoryName(product.Category)</p>
+                <a href="/products/@product.Id">View Details</a>
+            </div>
+        }
+    }
 </section>
+
+@code {
+    private List<Product>? products;
+    private string searchTerm = string.Empty;
+    private string selectedCategory = string.Empty;
+    private List<Product> FilteredProducts
+    {
+        get
+        {
+            var result = products ?? new List<Product>();
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                result = result
+                    .Where(p => p.Title.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            if (!string.IsNullOrEmpty(selectedCategory))
+            {
+                result = result
+                    .Where(p => p.Category.ToString() == selectedCategory)
+                    .ToList();
+            }
+            return result;
+        }
+    }
+
+    private string GetCategoryName(ProductCategory category)
+    {
+        return category switch
+        {
+            ProductCategory.HomeAndKitchen => "Home and Kitchen",
+            ProductCategory.ArtsAndCrafts => "Arts and Crafts",
+            ProductCategory.SportsAndOutdoors => "Sports and Outdoors",
+            ProductCategory.ToysAndHobbies => "Toys and Hobbies",
+            ProductCategory.BeautyAndPersonalCare => "Beauty and Personal Care",
+            _ => category.ToString()
+        };
+    }
+    protected override async Task OnInitializedAsync()
+    {
+        products = await DbContext.Products
+            .Where(p => p.Status == ProductStatus.Approved)
+            .ToListAsync();
+    }
+}

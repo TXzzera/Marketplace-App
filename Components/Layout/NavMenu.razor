@@ -8,6 +8,12 @@
         <NavLink href="" Match="NavLinkMatch.All">Home</NavLink>
         <NavLink href="products">Products</NavLink>
 
+        <AuthorizeView Roles="Admin">
+            <Authorized>
+                <a href="/admin">Admin Dashboard</a>
+            </Authorized>
+        </AuthorizeView>
+
         <AuthorizeView>
             <Authorized>
                 <form method="post" action="/Account/Logout" class="logout-form">

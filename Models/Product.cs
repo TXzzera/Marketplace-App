@@ -23,4 +23,5 @@ public class Product
     public string SellerId { get; set; } = string.Empty;
 
     public ApplicationUser Seller { get; set; } = null!;
+    public ProductStatus Status { get; set; } = ProductStatus.Pending;
 }

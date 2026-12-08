@@ -1,0 +1,54 @@
+@page "/admin"
+@using Marketplace_App.Data
+@using Marketplace_App.Models
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Admin")]
+@inject MarketplaceDbContext DbContext
+
+<PageTitle>Admin Dashboard - Right Offer</PageTitle>
+
+<h1>Administrator Dashboard</h1>
+
+<h3>All Advertisements</h3>
+
+@if (products == null)
+{
+    <p>Loading advertisements...</p>
+}
+else if (products.Count == 0)
+{
+    <p>No advertisements found.</p>
+}
+else
+{
+    @foreach (var product in products)
+    {
+        <div>
+            <h4>@product.Title</h4>
+            <p>Seller: @product.Seller.FullName</p>
+            <p>Price: @product.Price.ToString("C")</p>
+            <p>Category: @product.Category</p>
+            <a href="/products/@product.Id">Review Advertisement</a>
+        </div>
+    }  
+}
+
+@code {
+    private List<Product>? products;
+
+    protected override async Task OnInitializedAsync()
+    {
+        products = await DbContext.Products
+            .Include(p => p.Seller)
+            .Where(p => p.Status == ProductStatus.Pending)
+            .ToListAsync();
+    }
+
+    private async Task DeleteProduct(Product product)
+    {
+        DbContext.Products.Remove(product);
+        await DbContext.SaveChangesAsync();
+        products?.Remove(product);
+    }
+}

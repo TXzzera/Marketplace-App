@@ -1,3 +1,20 @@
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\EmbeddedAttribute.cs
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\ValidatableTypeAttribute.cs
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.csproj.AssemblyReference.cache
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\HotReload\browser-tools-key.public.json
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\HotReload\browser-tools-key.private.json
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.AssemblyInfoInputs.cache
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.AssemblyInfo.cs
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.csproj.CoreCompileInputs.cache
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace_App.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.RazorAssemblyInfo.cache
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.RazorAssemblyInfo.cs
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.sourcelink.json
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\appsettings.Development.json
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\appsettings.json
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\Marketplace_App.staticwebassets.runtime.json
@@ -9,6 +26,7 @@ C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\Marketplace_App.dll
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\Marketplace_App.pdb
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\Humanizer.dll
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\Microsoft.Build.Framework.dll
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll
@@ -122,21 +140,6 @@ C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\runtimes\win-arm64\native\e_sqlite3.dll
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\runtimes\win-x64\native\e_sqlite3.dll
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\runtimes\win-x86\native\e_sqlite3.dll
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\EmbeddedAttribute.cs
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\ValidatableTypeAttribute.cs
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.csproj.AssemblyReference.cache
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\HotReload\browser-tools-key.public.json
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\HotReload\browser-tools-key.private.json
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\rpswa.dswa.cache.json
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.AssemblyInfoInputs.cache
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.AssemblyInfo.cs
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.csproj.CoreCompileInputs.cache
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace_App.MvcApplicationPartsAssemblyInfo.cache
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.sourcelink.json
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\rjimswa.dswa.cache.json
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
@@ -145,11 +148,14 @@ C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Layout\MainLayout.razor.rz.scp.css
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Layout\NavMenu.razor.rz.scp.css
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Layout\ReconnectModal.razor.rz.scp.css
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\Home.razor.rz.scp.css
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\Register.razor.rz.scp.css
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\bundle\Marketplace_App.styles.css
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\projectbundle\Marketplace_App.bundle.scp.css
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\4vtgn414wd-{0}-tchfgznwy8-tchfgznwy8.gz
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\t3ywlozv4p-{0}-qxsbn4cnj9-qxsbn4cnj9.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\t3ywlozv4p-{0}-ng9idwop8n-ng9idwop8n.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\ms6ub0r2z3-{0}-khy4lop6wu-khy4lop6wu.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\ezgp2s2tkv-{0}-7j12tfogt8-7j12tfogt8.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\cti758pl02-{0}-bqjiyaj88i-bqjiyaj88i.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\qhd17k1lym-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\ddcbsbd0xp-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -199,6 +205,8 @@ C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\94rpzghd1u-{0}-ysew0n4kjn-ysew0n4kjn.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\bv38dbg6gp-{0}-whefm3rrpu-whefm3rrpu.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\hpsl01iq7i-{0}-kyitu4x8cy-kyitu4x8cy.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\hamzilq22r-{0}-pi1nxtkorm-pi1nxtkorm.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\xivwosvxxr-{0}-pi1nxtkorm-pi1nxtkorm.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\staticwebassets.build.json
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\staticwebassets.build.json.cache
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\staticwebassets.development.json
@@ -210,11 +218,3 @@ C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace_App.pdb
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.genruntimeconfig.cache
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\ref\Marketplace_App.dll
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\Home.razor.rz.scp.css
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\Register.razor.rz.scp.css
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.RazorAssemblyInfo.cache
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.RazorAssemblyInfo.cs
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\ezgp2s2tkv-{0}-7j12tfogt8-7j12tfogt8.gz
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\hamzilq22r-{0}-pi1nxtkorm-pi1nxtkorm.gz
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\xivwosvxxr-{0}-pi1nxtkorm-pi1nxtkorm.gz

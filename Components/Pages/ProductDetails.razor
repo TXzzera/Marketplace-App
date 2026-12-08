@@ -1,0 +1,129 @@
+@page "/products/{id:int}"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.Authorization
+@using Marketplace_App.Data
+@using Marketplace_App.Models
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Identity
+@inject NavigationManager Navigation
+@inject MarketplaceDbContext DbContext
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject UserManager<ApplicationUser> UserManager
+
+<PageTitle>Product Details - Right Offer</PageTitle>
+
+@if (!isLoaded)
+{
+    <p>Loading product...</p>
+}
+else if (product == null)
+{
+    <p>Product not found.</p>
+}
+else
+{
+    <div class="product-details">
+        <h1>@product.Title</h1>
+        @if (product.Status == ProductStatus.Pending)
+        {
+            <p><strong>Pending Approval:</strong> Your advertisement is waiting for administrator review.</p>
+        }
+        else if (product.Status == ProductStatus.Rejected)
+        {
+            <p><strong>Rejected:</strong> Your advertisement was not approved.</p>
+        }
+        <p>@product.Description</p>
+        <h3>Price: @product.Price.ToString("C")</h3>
+        <p>Category: @GetCategoryName(product.Category)</p>
+        <p>Seller: @product.Seller.FullName</p>
+        <AuthorizeView Roles="Admin">
+            <Authorized>
+                @if (product.Status == ProductStatus.Pending)
+                {
+                    <button @onclick="ApproveProduct">
+                        Approve
+                    </button>
+
+                    <button @onclick="RejectProduct">
+                        Reject
+                    </button>
+                }
+            </Authorized>
+        </AuthorizeView>
+        <a href="/">Back to Home</a>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+
+    private Product? product;
+    private bool isLoaded = false;
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var currentUser = await UserManager.GetUserAsync(authState.User);
+
+        var isAdmin = authState.User.IsInRole("Admin");
+
+        product = await DbContext.Products
+            .Include(p => p.Seller)
+            .FirstOrDefaultAsync(p => p.Id == id);
+
+        if (product != null &&
+            product.Status != ProductStatus.Approved &&
+            product.SellerId != currentUser?.Id &&
+            !isAdmin)
+        {
+            product = null;
+        }
+
+        isLoaded = true;
+    }
+
+    private string GetCategoryName(ProductCategory category)
+    {
+        return category switch
+        {
+            ProductCategory.HomeAndKitchen => "Home and Kitchen",
+            ProductCategory.ArtsAndCrafts => "Arts and Crafts",
+            ProductCategory.SportsAndOutdoors => "Sports and Outdoors",
+            ProductCategory.ToysAndHobbies => "Toys and Hobbies",
+            ProductCategory.BeautyAndPersonalCare => "Beauty and Personal Care",
+            _ => category.ToString()
+        };
+    }
+    private async Task<bool> IsAdminAsync()
+    {
+        var authState = await AuthenticationStateProvider
+            .GetAuthenticationStateAsync();
+
+        return authState.User.Identity?.IsAuthenticated == true
+            && authState.User.IsInRole("Admin");
+    }
+    private async Task ApproveProduct()
+    {
+        if (!await IsAdminAsync())
+            return;
+        if (product == null || product.Status != ProductStatus.Pending)
+            return;
+
+        product.Status = ProductStatus.Approved;
+        await DbContext.SaveChangesAsync();
+        Navigation.NavigateTo("/admin");
+    }
+
+    private async Task RejectProduct()
+    {
+
+        if (!await IsAdminAsync())
+            return;
+
+        if (product == null || product.Status != ProductStatus.Pending)
+            return;
+        product.Status = ProductStatus.Rejected;
+        await DbContext.SaveChangesAsync();
+        Navigation.NavigateTo("/admin");
+    }
+}

@@ -58,7 +58,6 @@
     private async Task RegisterProduct()
     {
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
-
         var currentUser = await UserManager.GetUserAsync(authState.User);
 
         if (currentUser == null)
@@ -73,7 +72,8 @@
             Description = product.Description,
             Price = product.Price,
             Category = product.Category,
-            SellerId = currentUser.Id
+            SellerId = currentUser.Id,
+            Status = ProductStatus.Pending
         };
 
         DbContext.Products.Add(newProduct);
