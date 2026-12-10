@@ -69,10 +69,16 @@ using (var scope = app.Services.CreateScope())
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
     var adminUser = await userManager.FindByEmailAsync("bruno123@gmail.com");
 
-    if (adminUser != null &&
-        !await userManager.IsInRoleAsync(adminUser, "Admin"))
+   if (adminUser == null)
     {
-        await userManager.AddToRoleAsync(adminUser, "Admin");
+        Console.WriteLine("ADMIN USER NOT FOUND");
+    }
+    else
+    {
+        var result = await userManager.AddToRoleAsync(adminUser, "Admin");
+
+        Console.WriteLine($"ADMIN ROLE RESULT: {result.Succeeded}");
+        Console.WriteLine(string.Join(", ", result.Errors.Select(e => e.Description)));
     }
 }
 
