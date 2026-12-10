@@ -2,53 +2,82 @@
 @using Marketplace_App.Models
 @using Microsoft.AspNetCore.Authorization
 @using Marketplace_App.Data
-@using Microsoft.EntityFrameworkCore
 @using Microsoft.AspNetCore.Identity
 @using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Components.Forms
 @inject MarketplaceDbContext DbContext
 @inject UserManager<ApplicationUser> UserManager
 @inject AuthenticationStateProvider AuthenticationStateProvider
+@inject IWebHostEnvironment WebHostEnvironment
 @rendermode InteractiveServer
 @attribute [Authorize]
 
-<h3>Create Product</h3>
-
-@if (!string.IsNullOrEmpty(message))
-{
-    <p>@message</p>
-}
-
-<EditForm Model="product" OnValidSubmit="RegisterProduct">
-    <DataAnnotationsValidator />
-    <ValidationSummary />
-
-    <div>
-        <label>Title</label>
-        <InputText @bind-Value="product.Title" />
+<div class="create-product-page">
+    <div class="form-heading">
+        <h1>Create an Advertisement</h1>
+        <p>Share your product with potential buyers.</p>
     </div>
 
-    <div>
-        <label>Description</label>
-        <InputTextArea @bind-Value="product.Description" />
-    </div>
+    @if (!string.IsNullOrEmpty(message))
+    {
+        <div class="form-message" role="status">
+            @message
+        </div>
+    }
 
-    <div>
-        <label>Price</label>
-        <InputNumber @bind-Value="product.Price" />
-    </div>
+    <div class="product-form-card">
+        <EditForm Model="product" OnValidSubmit="RegisterProduct">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
 
-    <div>
-        <label>Category</label>
-        <InputSelect @bind-Value="product.Category">
-            @foreach (var category in Enum.GetValues<ProductCategory>())
-            {
-                <option value="@category">@category</option>
-            }
-        </InputSelect>
-    </div>
+            <div class="form-field">
+                <label for="product-title">Product Title</label>
+                <InputText id="product-title"
+                           @bind-Value="product.Title"
+                           placeholder="Enter the product name" />
+            </div>
 
-    <button type="submit">Publish Product</button>
-</EditForm>
+            <div class="form-field">
+                <label for="product-description">Description</label>
+                <InputTextArea id="product-description"
+                               @bind-Value="product.Description"
+                               placeholder="Describe your product..."
+                               rows="5" />
+            </div>
+
+            <div class="form-field">
+                <label for="product-price">Price (R$)</label>
+                <InputNumber id="product-price"
+                             @bind-Value="product.Price"
+                             placeholder="0.00" />
+            </div>
+
+            <div class="form-field">
+                <label for="product-category">Category</label>
+                <InputSelect id="product-category"
+                             @bind-Value="product.Category">
+                    @foreach (var category in Enum.GetValues<ProductCategory>())
+                    {
+                        <option value="@category">@category</option>
+                    }
+                </InputSelect>
+            </div>
+
+            <div class="form-field">
+                <label for="product-image">Product Image</label>
+                <InputFile id="product-image"
+                           OnChange="HandleImageSelected"
+                           accept=".jpg,.jpeg,.png,.webp" />
+                <small>JPG, PNG or WEBP. Maximum file size: 5 MB.</small>
+            </div>
+
+            <button type="submit" class="publish-button">
+                Publish Advertisement
+            </button>
+        </EditForm>
+    </div>
+</div>
+
 
 @code {
     private CreateProductModel product = new();
@@ -66,6 +95,30 @@
             return;
         }
 
+        string? imagePath = null;
+
+        if (selectedImage != null)
+        {
+            var extension = Path.GetExtension(selectedImage.Name).ToLowerInvariant();
+
+            var uploadsFolder = Path.Combine(
+                WebHostEnvironment.WebRootPath,
+                "uploads"
+            );
+
+            Directory.CreateDirectory(uploadsFolder);
+
+            var fileName = $"{Guid.NewGuid()}{extension}";
+            var fullPath = Path.Combine(uploadsFolder, fileName);
+
+            await using var fileStream = new FileStream(fullPath, FileMode.CreateNew);
+
+            await selectedImage.OpenReadStream(MaxImageSize)
+                .CopyToAsync(fileStream);
+
+            imagePath = $"/uploads/{fileName}";
+        }
+
         var newProduct = new Product
         {
             Title = product.Title,
@@ -73,12 +126,32 @@
             Price = product.Price,
             Category = product.Category,
             SellerId = currentUser.Id,
-            Status = ProductStatus.Pending
+            Status = ProductStatus.Pending,
+            ImagePath = imagePath
         };
 
         DbContext.Products.Add(newProduct);
         await DbContext.SaveChangesAsync();
         message = "Product published successfully!";
         product = new CreateProductModel();
+    }
+
+    private IBrowserFile? selectedImage;
+    private const long MaxImageSize = 5 * 1024 * 1024;
+
+    private void HandleImageSelected(InputFileChangeEventArgs e)
+    {
+        selectedImage = e.File;
+        message = string.Empty;
+
+        var extension = Path.GetExtension(selectedImage.Name).ToLowerInvariant();
+
+        var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+
+        if (!allowedExtensions.Contains(extension) || selectedImage.Size > MaxImageSize)
+        {
+            selectedImage = null;
+            message = "Invalid image. Use JPG, PNG or WEBP, up to 5 MB.";
+        }
     }
 }

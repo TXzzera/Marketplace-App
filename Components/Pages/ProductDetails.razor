@@ -23,34 +23,100 @@ else if (product == null)
 else
 {
     <div class="product-details">
-        <h1>@product.Title</h1>
-        @if (product.Status == ProductStatus.Pending)
-        {
-            <p><strong>Pending Approval:</strong> Your advertisement is waiting for administrator review.</p>
-        }
-        else if (product.Status == ProductStatus.Rejected)
-        {
-            <p><strong>Rejected:</strong> Your advertisement was not approved.</p>
-        }
-        <p>@product.Description</p>
-        <h3>Price: @product.Price.ToString("C")</h3>
-        <p>Category: @GetCategoryName(product.Category)</p>
-        <p>Seller: @product.Seller.FullName</p>
-        <AuthorizeView Roles="Admin">
-            <Authorized>
-                @if (product.Status == ProductStatus.Pending)
-                {
-                    <button @onclick="ApproveProduct">
-                        Approve
-                    </button>
 
-                    <button @onclick="RejectProduct">
-                        Reject
-                    </button>
+        <div class="product-image-container">
+            @if (!string.IsNullOrEmpty(product.ImagePath))
+            {
+                <img src="@product.ImagePath"
+                    alt="@product.Title"
+                    class="product-details-image" />
+            }
+            else
+            {
+                <div class="no-product-image">
+                    No image available
+                </div>
+            }
+        </div>
+
+        <div class="product-details-content">
+
+            <h1>@product.Title</h1>
+
+            @if (product.Status == ProductStatus.Pending)
+            {
+                <div class="product-status pending" role="status">
+                    <strong>Pending Approval</strong>
+                    <p>Your advertisement is waiting for administrator review.</p>
+                </div>
+            }
+            else if (product.Status == ProductStatus.Rejected)
+            {
+                <div class="product-status rejected" role="status">
+                    <strong>Rejected</strong>
+                    <p>Your advertisement was not approved.</p>
+                </div>
+            }
+
+            <div class="product-details-price">
+                @product.Price.ToString("C")
+            </div>
+
+            <div class="product-description-section">
+                <h2>About the product</h2>
+                <p class="product-details-description">
+                    @product.Description
+                </p>
+            </div>
+
+            <div class="product-details-info">
+                <p><strong>Category:</strong> @GetCategoryName(product.Category)</p>
+                <p><strong>Seller:</strong> @product.Seller.FullName</p>
+            </div>
+
+            <AuthorizeView Roles="Admin">
+                <Authorized>
+                    @if (product.Status == ProductStatus.Pending)
+                    {
+                        <div class="admin-actions">
+                            <button class="approve-button" @onclick="ApproveProduct">
+                                Approve
+                            </button>
+
+                            <button class="reject-button" @onclick="RejectProduct">
+                                Reject
+                            </button>
+                        </div>
+                    }
+                </Authorized>
+            </AuthorizeView>
+
+            <div class="product-actions">
+
+            @if (product.Status == ProductStatus.Approved)
+            {
+                @if (!string.IsNullOrWhiteSpace(product.Seller.PhoneNumber))
+                {
+                    <a href="@GetWhatsAppLink()"
+                    class="whatsapp-button"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                        Contact seller on WhatsApp
+                    </a>
                 }
-            </Authorized>
-        </AuthorizeView>
-        <a href="/">Back to Home</a>
+                else
+                {
+                    <p class="seller-contact-unavailable">
+                        WhatsApp contact is not available for this seller.
+                    </p>
+                }
+            }
+
+            <a href="/products" class="back-link">
+                Back to Products
+            </a>
+            </div>
+        </div>
     </div>
 }
 
@@ -64,12 +130,8 @@ else
     {
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
         var currentUser = await UserManager.GetUserAsync(authState.User);
-
         var isAdmin = authState.User.IsInRole("Admin");
-
-        product = await DbContext.Products
-            .Include(p => p.Seller)
-            .FirstOrDefaultAsync(p => p.Id == id);
+        product = await DbContext.Products.Include(p => p.Seller).FirstOrDefaultAsync(p => p.Id == id);
 
         if (product != null &&
             product.Status != ProductStatus.Approved &&
@@ -125,5 +187,18 @@ else
         product.Status = ProductStatus.Rejected;
         await DbContext.SaveChangesAsync();
         Navigation.NavigateTo("/admin");
+    }
+
+    private string GetWhatsAppLink()
+    {
+        var phone = new string(
+            product!.Seller.PhoneNumber!
+                .Where(char.IsDigit)
+                .ToArray());
+
+        var message = Uri.EscapeDataString(
+            $"Hello! I'm interested in your product: {product.Title}.");
+
+        return $"https://wa.me/{phone}?text={message}";
     }
 }

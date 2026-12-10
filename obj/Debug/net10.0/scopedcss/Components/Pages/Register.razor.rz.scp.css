@@ -1,16 +1,23 @@
+
 .register-container[b-dfb346whz5] {
+    width: 100%;
     max-width: 450px;
     margin: 3rem auto;
-    padding: 2rem;
+    padding: 2.5rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 
 .register-container h1[b-dfb346whz5] {
-    color: #1e3a8a;
+    color: var(--primary-dark);
     margin-bottom: 0.5rem;
+    font-size: 1.8rem;
 }
 
 .register-container p[b-dfb346whz5] {
-    color: #6b7280;
+    color: var(--text-muted);
     margin-bottom: 2rem;
 }
 
@@ -26,19 +33,46 @@
     gap: 0.5rem;
 }
 
+.form-group label[b-dfb346whz5] {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
 .form-group input[b-dfb346whz5] {
-    padding: 0.8rem;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.form-group input:focus[b-dfb346whz5] {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(3, 46, 3, 0.12);
+}
+
+.form-group small[b-dfb346whz5] {
+    color: var(--text-muted);
+    font-size: 0.8rem;
 }
 
 .register-form button[b-dfb346whz5] {
     padding: 0.9rem;
-    background-color: #2563eb;
+    background-color: var(--primary);
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.register-form button:hover[b-dfb346whz5] {
+    background-color: var(--primary-dark);
 }
 
 .status-message[b-dfb346whz5] {
@@ -76,6 +110,32 @@
     font-size: 16px;
 }
 
+.whatsapp-button[b-dfb346whz5] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 20px;
+    margin-bottom: 14px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.whatsapp-button:hover[b-dfb346whz5] {
+    background-color: #1DA851;
+    color: white;
+}
+
+.seller-contact-unavailable[b-dfb346whz5] {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+}
+
 @keyframes showMessage-b-dfb346whz5 {
     from {
         opacity: 0;
@@ -85,5 +145,12 @@
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .register-container[b-dfb346whz5] {
+        margin: 2rem auto;
+        padding: 1.8rem;
     }
 }

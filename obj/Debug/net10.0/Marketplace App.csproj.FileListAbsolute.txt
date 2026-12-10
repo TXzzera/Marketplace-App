@@ -154,8 +154,6 @@ C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\projectbundle\Marketplace_App.bundle.scp.css
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\4vtgn414wd-{0}-tchfgznwy8-tchfgznwy8.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\t3ywlozv4p-{0}-ng9idwop8n-ng9idwop8n.gz
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\ms6ub0r2z3-{0}-khy4lop6wu-khy4lop6wu.gz
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\ezgp2s2tkv-{0}-7j12tfogt8-7j12tfogt8.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\cti758pl02-{0}-bqjiyaj88i-bqjiyaj88i.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\qhd17k1lym-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\ddcbsbd0xp-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -205,8 +203,6 @@ C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\94rpzghd1u-{0}-ysew0n4kjn-ysew0n4kjn.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\bv38dbg6gp-{0}-whefm3rrpu-whefm3rrpu.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\hpsl01iq7i-{0}-kyitu4x8cy-kyitu4x8cy.gz
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\hamzilq22r-{0}-pi1nxtkorm-pi1nxtkorm.gz
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\xivwosvxxr-{0}-pi1nxtkorm-pi1nxtkorm.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\staticwebassets.build.json
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\staticwebassets.build.json.cache
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\staticwebassets.development.json
@@ -218,3 +214,12 @@ C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace_App.pdb
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\Marketplace App.genruntimeconfig.cache
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\ref\Marketplace_App.dll
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\Products.razor.rz.scp.css
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\ProductDetails.razor.rz.scp.css
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\CreateProduct.razor.rz.scp.css
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\ezgp2s2tkv-{0}-o7zjkbyat1-o7zjkbyat1.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\ms6ub0r2z3-{0}-lmndyep57b-lmndyep57b.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\MyAccount.razor.rz.scp.css
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\AdmDashboard.razor.rz.scp.css
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\hamzilq22r-{0}-zy1pbr4j89-zy1pbr4j89.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\xivwosvxxr-{0}-zy1pbr4j89-zy1pbr4j89.gz

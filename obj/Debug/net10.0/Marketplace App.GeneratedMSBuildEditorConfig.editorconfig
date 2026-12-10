@@ -35,16 +35,8 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/AdmDashboard.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBZG1EYXNoYm9hcmQucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/Counter.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDb3VudGVyLnJhem9y
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/CreateProduct.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDcmVhdGVQcm9kdWN0LnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/DeleteProduct.razor]
@@ -65,14 +57,6 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/NotFound.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xOb3RGb3VuZC5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/ProductDetails.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQcm9kdWN0RGV0YWlscy5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/Products.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQcm9kdWN0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/Weather.razor]
@@ -99,9 +83,29 @@ build_metadata.AdditionalFiles.CssScope = b-plimpefrh2
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcUmVjb25uZWN0TW9kYWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-rz18pztyu4
 
+[C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/AdmDashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBZG1EYXNoYm9hcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-q3hw7tkja5
+
+[C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/CreateProduct.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDcmVhdGVQcm9kdWN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-du9fm48oyo
+
 [C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-g3glh0hkav
+
+[C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/MyAccount.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xNeUFjY291bnQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-fkb9km3j3d
+
+[C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/ProductDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQcm9kdWN0RGV0YWlscy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-dkqqxagduy
+
+[C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/Products.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQcm9kdWN0cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-4xsw18q1b9
 
 [C:/Users/bruno/OneDrive/Desktop/Meus projetos/Marketplace App/Components/Pages/Register.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xSZWdpc3Rlci5yYXpvcg==

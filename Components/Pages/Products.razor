@@ -1,3 +1,4 @@
+
 @page "/products"
 @using Marketplace_App.Data
 @using Marketplace_App.Models
@@ -7,61 +8,165 @@
 @inject MarketplaceDbContext DbContext
 @inject UserManager<ApplicationUser> UserManager
 @inject AuthenticationStateProvider AuthenticationStateProvider
+@rendermode InteractiveServer
 
-<h3>Products</h3>
+<PageTitle>Right Offer - Products</PageTitle>
 
-@if (products == null)
-{
-    <p>Loading products...</p>
-}
-else if (products.Count == 0)
-{
-    <p>No products available yet.</p>
-}
-else
-{
-    @foreach (var product in products)
-    {
+<section class="products-page">
+    <div class="section-heading">
+        <h2>Explore All Products</h2>
+        <p>Discover offers from independent sellers.</p>
+    </div>
+
+    <div class="search-filters">
         <div>
-            <h4>@product.Title</h4>
-            <p>@product.Description</p>
-            <p>Price: @product.Price</p>
-            <p>Category: @product.Category</p>
-            @if (currentUser != null && product.SellerId == currentUser.Id)
-            {
-                <p>Status: @product.Status</p>
-            }
+            <label for="product-search">Search products</label>
+            <input id="product-search"
+                   type="search"
+                   placeholder="What are you looking for?"
+                   @bind="searchTerm"
+                   @bind:event="oninput" />
         </div>
 
-        @if (currentUser != null && product.SellerId == currentUser.Id && product.Status == ProductStatus.Pending)
-        {
-            <p>Status: Pending Approval</p>
-        }
+        <div>
+            <label for="category-filter">Category</label>
+            <select id="category-filter" @bind="selectedCategory">
+                <option value="">All Categories</option>
+                @foreach (var category in Enum.GetValues<ProductCategory>())
+                {
+                    <option value="@category">@GetCategoryName(category)</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    @if (products == null)
+    {
+        <p>Loading products...</p>
     }
-}
+    else if (products.Count == 0)
+    {
+        <div class="empty-products">
+            <h3>No products available yet</h3>
+            <p>Check back later for new offers.</p>
+        </div>
+    }
+    else if (FilteredProducts.Count == 0)
+    {
+        <div class="empty-products">
+            <h3>No products found</h3>
+            <p>Try another search term or category.</p>
+        </div>
+    }
+    else
+    {
+        <p class="results-count">
+            Showing @FilteredProducts.Count products
+        </p>
+
+        <div class="product-grid">
+            @foreach (var product in FilteredProducts)
+            {
+                <article class="product-card">
+
+                    @if (!string.IsNullOrEmpty(product.ImagePath))
+                    {
+                        <img src="@product.ImagePath"
+                             alt="@product.Title"
+                             class="product-image"
+                             loading="lazy" />
+                    }
+
+                    <div class="product-card-content">
+                        <span class="product-category">
+                            @GetCategoryName(product.Category)
+                        </span>
+
+                        <h3>@product.Title</h3>
+
+                        <p class="product-description">
+                            @product.Description
+                        </p>
+
+                        <strong class="product-price">
+                            @product.Price.ToString("C")
+                        </strong>
+
+                        @if (currentUser != null &&
+                             product.SellerId == currentUser.Id &&
+                             product.Status == ProductStatus.Pending)
+                        {
+                            <p class="product-status">Pending Approval</p>
+                        }
+
+                        <a href="/products/@product.Id"
+                           class="product-link">
+                            View Details
+                        </a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>
 
 @code {
     private List<Product>? products;
     private ApplicationUser? currentUser;
+
+    private string searchTerm = string.Empty;
+    private string selectedCategory = string.Empty;
+
+    private List<Product> FilteredProducts
+    {
+        get
+        {
+            var result = products ?? new List<Product>();
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                result = result.Where(p => p.Title.Contains(searchTerm,StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+
+            if (!string.IsNullOrEmpty(selectedCategory))
+            {
+                result = result.Where(p => p.Category.ToString() == selectedCategory).ToList();
+            }
+
+            return result;
+        }
+    }
+
+    private string GetCategoryName(ProductCategory category)
+    {
+        return category switch
+        {
+            ProductCategory.HomeAndKitchen => "Home and Kitchen",
+            ProductCategory.ArtsAndCrafts => "Arts and Crafts",
+            ProductCategory.SportsAndOutdoors => "Sports and Outdoors",
+            ProductCategory.ToysAndHobbies => "Toys and Hobbies",
+            ProductCategory.BeautyAndPersonalCare => "Beauty and Personal Care",
+            _ => category.ToString()
+        };
+    }
+
     protected override async Task OnInitializedAsync()
     {
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+
         currentUser = await UserManager.GetUserAsync(authState.User);
+
         var query = DbContext.Products.Include(p => p.Seller).AsQueryable();
 
         if (currentUser != null)
         {
-            query = query.Where(p =>
-                p.Status == ProductStatus.Approved ||
-                (p.Status == ProductStatus.Pending &&
-                p.SellerId == currentUser.Id));
+            query = query.Where(p =>p.Status == ProductStatus.Approved || (p.Status == ProductStatus.Pending && p.SellerId == currentUser.Id));
         }
         else
         {
-            query = query.Where(p =>
-                p.Status == ProductStatus.Approved);
+            query = query.Where(p =>p.Status == ProductStatus.Approved);
         }
 
-        products = await query.ToListAsync();
+        products = await query.OrderByDescending(p => p.CreatedAt).ToListAsync();
     }
 }

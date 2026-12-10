@@ -16,7 +16,6 @@ public class Product
     public decimal Price { get; set; }
 
     public ProductCategory Category { get; set; }
-
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     [Required]
@@ -24,4 +23,5 @@ public class Product
 
     public ApplicationUser Seller { get; set; } = null!;
     public ProductStatus Status { get; set; } = ProductStatus.Pending;
+    public string? ImagePath { get; set; }
 }

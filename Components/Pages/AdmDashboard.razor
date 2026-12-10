@@ -1,3 +1,4 @@
+
 @page "/admin"
 @using Marketplace_App.Data
 @using Marketplace_App.Models
@@ -8,47 +9,113 @@
 
 <PageTitle>Admin Dashboard - Right Offer</PageTitle>
 
-<h1>Administrator Dashboard</h1>
+<div class="admin-dashboard">
 
-<h3>All Advertisements</h3>
+    <div class="dashboard-header">
+        <h1>Administrator Dashboard</h1>
+        <p>Manage and review product advertisements on Right Offer</p>
+    </div>
 
-@if (products == null)
-{
-    <p>Loading advertisements...</p>
-}
-else if (products.Count == 0)
-{
-    <p>No advertisements found.</p>
-}
-else
-{
-    @foreach (var product in products)
-    {
-        <div>
-            <h4>@product.Title</h4>
-            <p>Seller: @product.Seller.FullName</p>
-            <p>Price: @product.Price.ToString("C")</p>
-            <p>Category: @product.Category</p>
-            <a href="/products/@product.Id">Review Advertisement</a>
+    <div class="dashboard-stats">
+
+        <div class="stat-card pending-stat">
+            <span class="stat-label">Pending Review</span>
+            <strong>@pendingCount</strong>
         </div>
-    }  
-}
+
+        <div class="stat-card approved-stat">
+            <span class="stat-label">Approved</span>
+            <strong>@approvedCount</strong>
+        </div>
+
+        <div class="stat-card rejected-stat">
+            <span class="stat-label">Rejected</span>
+            <strong>@rejectedCount</strong>
+        </div>
+
+    </div>
+
+    <section class="admin-advertisements">
+
+        <div class="section-header">
+            <h2>Pending Advertisements</h2>
+            <span>@pendingCount awaiting review</span>
+        </div>
+
+        @if (products == null)
+        {
+            <p>Loading advertisements...</p>
+        }
+        else if (products.Count == 0)
+        {
+            <div class="empty-state">
+                <h3>All caught up!</h3>
+                <p>There are no advertisements waiting for review</p>
+            </div>
+        }
+        else
+        {
+            <div class="admin-product-list">
+
+                @foreach (var product in products)
+                {
+                    <article class="admin-product-card">
+
+                        <div class="admin-product-info">
+                            <h3>@product.Title</h3>
+                            <p>
+                                <strong>Seller:</strong>
+                                @product.Seller.FullName
+                            </p>
+
+                            <p>
+                                <strong>Price:</strong>
+                                @product.Price.ToString("C")
+                            </p>
+
+                            <p>
+                                <strong>Category:</strong>
+                                @product.Category
+                            </p>
+                        </div>
+
+                        <div class="admin-product-actions">
+                            <span class="pending-badge">Pending Review</span>
+
+                            <a href="/products/@product.Id"
+                               class="review-button">
+                                Review Advertisement
+                            </a>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+</div>
 
 @code {
     private List<Product>? products;
 
+    private int pendingCount;
+    private int approvedCount;
+    private int rejectedCount;
+
     protected override async Task OnInitializedAsync()
     {
+        pendingCount = await DbContext.Products
+            .CountAsync(p => p.Status == ProductStatus.Pending);
+
+        approvedCount = await DbContext.Products
+            .CountAsync(p => p.Status == ProductStatus.Approved);
+
+        rejectedCount = await DbContext.Products
+            .CountAsync(p => p.Status == ProductStatus.Rejected);
+
         products = await DbContext.Products
             .Include(p => p.Seller)
             .Where(p => p.Status == ProductStatus.Pending)
+            .OrderByDescending(p => p.CreatedAt)
             .ToListAsync();
-    }
-
-    private async Task DeleteProduct(Product product)
-    {
-        DbContext.Products.Remove(product);
-        await DbContext.SaveChangesAsync();
-        products?.Remove(product);
     }
 }

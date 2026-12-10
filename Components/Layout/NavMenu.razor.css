@@ -1,7 +1,6 @@
-
 .site-nav {
-    background-color: #ffffff;
-    border-bottom: 1px solid #e5e7eb;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
     padding: 1rem 2rem;
     display: flex;
     align-items: center;
@@ -11,7 +10,7 @@
 .brand {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #2563eb;
+    color: var(--primary);
     text-decoration: none;
 }
 
@@ -21,23 +20,18 @@
 }
 
 ::deep .nav-links a {
-    color: #374151;
+    color: var(--primary-dark);
     text-decoration: none !important;
     transition: color 0.2s;
 }
 
 ::deep .nav-links a:hover {
-    color: #2563eb;
+    color: var(--primary);
     text-decoration: none !important;
 }
 
 ::deep .nav-links a.active {
-    color: #374151;
-    text-decoration: none !important;
-}
-
-::deep .nav-links a.active:hover {
-    color: #2563eb;
+    color: var(--primary);
     text-decoration: none !important;
 }
 
@@ -54,12 +48,12 @@
     background: none;
     border: none;
     padding: 0;
-    color: #374151;
+    color: var(--danger);
     font: inherit;
     cursor: pointer;
     transition: color 0.2s;
 }
 
 .logout-button:hover {
-    color: #dc2626;
+    color: #991b1b;
 }

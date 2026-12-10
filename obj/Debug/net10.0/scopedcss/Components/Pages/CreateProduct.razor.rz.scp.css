@@ -1,0 +1,81 @@
+
+.create-product-page[b-du9fm48oyo] {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 12px 0 48px;
+}
+
+.form-heading[b-du9fm48oyo] {
+    margin-bottom: 28px;
+}
+
+.form-heading h1[b-du9fm48oyo] {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.form-heading p[b-du9fm48oyo] {
+    color: var(--text-muted);
+}
+
+.product-form-card[b-du9fm48oyo] {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+}
+
+.form-field[b-du9fm48oyo] {
+    margin-bottom: 22px;
+}
+
+.form-field label[b-du9fm48oyo] {
+    margin-bottom: 8px;
+}
+
+.form-field small[b-du9fm48oyo] {
+    display: block;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.form-field[b-du9fm48oyo]  input,
+.form-field[b-du9fm48oyo]  textarea,
+.form-field[b-du9fm48oyo]  select {
+    width: 100%;
+}
+
+.form-field[b-du9fm48oyo]  textarea {
+    resize: vertical;
+}
+
+.form-message[b-du9fm48oyo] {
+    background: #E5F0E3;
+    color: #032E03;
+    border: 1px solid #B9D8B8;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.product-form-card[b-du9fm48oyo]  .validation-summary-errors {
+    color: var(--danger);
+    margin-bottom: 20px;
+}
+
+.publish-button[b-du9fm48oyo] {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .product-form-card[b-du9fm48oyo] {
+        padding: 20px 16px;
+    }
+
+    .form-heading h1[b-du9fm48oyo] {
+        font-size: 1.6rem;
+    }
+}

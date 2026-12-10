@@ -44,6 +44,14 @@
         </div>
 
         <div class="form-group">
+            <label>WhatsApp Number</label>
+            <InputText @bind-Value="registerModel.PhoneNumber"
+                    placeholder="+14155552671" />
+            <small>Include your country code (e.g. +1 for USA).</small>
+            <ValidationMessage For="@(() => registerModel.PhoneNumber)" />
+        </div>
+
+        <div class="form-group">
             <label>Password</label>
             <InputText type="password"
                        @bind-Value="registerModel.Password"
@@ -70,36 +78,38 @@
     private string statusMessage = string.Empty;
 
     private async Task HandleRegister()
-{
-    var user = new ApplicationUser
     {
-        FullName = registerModel.Name,
-        Email = registerModel.Email,
-        UserName = registerModel.Email
-    };
-
-    var result = await UserManager.CreateAsync(user, registerModel.Password);
-
-    if (result.Succeeded)
-    {
-        await UserManager.AddToRoleAsync(user, "User");
-        registrationSucceeded = true;
-        statusMessage = "Your account has been created successfully!";
-        registerModel = new RegisterModel();
-    }
-    else
-    {
-        registrationSucceeded = false;
-
-        if (result.Errors.Any(error => error.Code == "DuplicateUserName"))
+        var user = new ApplicationUser
         {
-            statusMessage = "This email is already registered. Please use another email.";
+            FullName = registerModel.Name,
+            Email = registerModel.Email,
+            UserName = registerModel.Email,
+            PhoneNumber = registerModel.PhoneNumber
+        };
+
+        var result = await UserManager.CreateAsync(user, registerModel.Password);
+        Console.WriteLine($"Registered phone: {user.PhoneNumber}");
+
+        if (result.Succeeded)
+        {
+            await UserManager.AddToRoleAsync(user, "User");
+            registrationSucceeded = true;
+            statusMessage = "Your account has been created successfully!";
+            registerModel = new RegisterModel();
         }
         else
         {
-            statusMessage = string.Join(" ", result.Errors.Select(error => error.Description));
+            registrationSucceeded = false;
+
+            if (result.Errors.Any(error => error.Code == "DuplicateUserName"))
+            {
+                statusMessage = "This email is already registered. Please use another email.";
+            }
+            else
+            {
+                statusMessage = string.Join(" ", result.Errors.Select(error => error.Description));
+            }
         }
     }
-}
     private bool registrationSucceeded = false;
 }

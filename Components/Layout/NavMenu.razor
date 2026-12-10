@@ -1,16 +1,17 @@
-﻿@using Microsoft.AspNetCore.Components.Authorization
+﻿
+@using Microsoft.AspNetCore.Components.Authorization
 @using Microsoft.AspNetCore.Components.Web
 
-<nav class="site-nav">
-    <a class="brand" href="/">Right Offer</a>
+<nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="Right Offer - Home">Right Offer</a>
 
     <div class="nav-links">
-        <NavLink href="" Match="NavLinkMatch.All">Home</NavLink>
-        <NavLink href="products">Products</NavLink>
+        <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
+        <NavLink href="/products">Products</NavLink>
 
         <AuthorizeView Roles="Admin">
             <Authorized>
-                <a href="/admin">Admin Dashboard</a>
+                <NavLink href="/admin">Admin Dashboard</NavLink>
             </Authorized>
         </AuthorizeView>
 
@@ -23,8 +24,8 @@
             </Authorized>
 
             <NotAuthorized>
-                <a href="/Account/Login">Login</a>
-                <a href="/register">Register</a>
+                <NavLink href="/Account/Login">Login</NavLink>
+                <NavLink href="/register">Register</NavLink>
             </NotAuthorized>
         </AuthorizeView>
     </div>

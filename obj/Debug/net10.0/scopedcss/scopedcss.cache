@@ -1,5 +1,10 @@
 Components\Layout\MainLayout.razor.css=b-rt3qp5spi5
 Components\Layout\NavMenu.razor.css=b-plimpefrh2
 Components\Layout\ReconnectModal.razor.css=b-rz18pztyu4
+Components\Pages\AdmDashboard.razor.css=b-q3hw7tkja5
+Components\Pages\CreateProduct.razor.css=b-du9fm48oyo
 Components\Pages\Home.razor.css=b-g3glh0hkav
+Components\Pages\MyAccount.razor.css=b-fkb9km3j3d
+Components\Pages\ProductDetails.razor.css=b-dkqqxagduy
+Components\Pages\Products.razor.css=b-4xsw18q1b9
 Components\Pages\Register.razor.css=b-dfb346whz5
