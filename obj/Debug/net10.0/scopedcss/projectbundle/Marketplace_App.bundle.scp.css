@@ -1,5 +1,5 @@
 /* /Components/Layout/MainLayout.razor.rz.scp.css */
-
+/*base main design*/
 .page[b-rt3qp5spi5] {
     min-height: 100vh;
     display: flex;
@@ -642,6 +642,7 @@ main[b-rt3qp5spi5] {
     }
 }
 /* /Components/Pages/Home.razor.rz.scp.css */
+/* homepage design*/
 .hero[b-g3glh0hkav] {
     background: linear-gradient(135deg, #B9D8B8, #E5F0E3);
     border-radius: 16px;

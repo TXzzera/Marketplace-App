@@ -8,9 +8,21 @@ using Marketplace_App.Models;
 var builder = WebApplication.CreateBuilder(args);
 
 // that's the connection string for the database
+var databaseProvider = builder.Configuration["DatabaseProvider"];
+
 builder.Services.AddDbContext<MarketplaceDbContext>(options =>
-    options.UseSqlite(
-        builder.Configuration.GetConnectionString("DefaultConnection")));
+{
+    if (databaseProvider == "PostgreSQL")
+    {
+        options.UseNpgsql(
+            builder.Configuration.GetConnectionString("PostgresConnection"));
+    }
+    else
+    {
+        options.UseSqlite(
+            builder.Configuration.GetConnectionString("DefaultConnection"));
+    }
+});
 
 // Authentication and authorization
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -53,7 +65,14 @@ using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<MarketplaceDbContext>();
 
-    await dbContext.Database.MigrateAsync();
+    if (databaseProvider == "PostgreSQL")
+    {
+        await dbContext.Database.EnsureCreatedAsync();
+    }
+    else
+    {
+        await dbContext.Database.MigrateAsync();
+    }
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
     string[] roles = { "User", "Seller", "Admin" };
@@ -67,7 +86,14 @@ using (var scope = app.Services.CreateScope())
     }
 
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-    var adminUser = await userManager.FindByEmailAsync("bruno123@gmail.com");
+    Console.WriteLine($"DATABASE PROVIDER: {dbContext.Database.ProviderName}");
+
+var normalizedEmail = userManager.NormalizeEmail("bruno123@gmail.com");
+
+var adminUser = await userManager.Users.FirstOrDefaultAsync(u => u.NormalizedEmail == normalizedEmail);
+
+Console.WriteLine($"ADMIN USER FOUND: {adminUser != null}");
+Console.WriteLine($"TOTAL USERS: {await userManager.Users.CountAsync()}");
 
    if (adminUser == null)
     {
