@@ -5,10 +5,13 @@
 @using Microsoft.AspNetCore.Identity
 @using Microsoft.AspNetCore.Components.Authorization
 @using Microsoft.AspNetCore.Components.Forms
+@using CloudinaryDotNet
+@using CloudinaryDotNet.Actions
 @inject MarketplaceDbContext DbContext
 @inject UserManager<ApplicationUser> UserManager
 @inject AuthenticationStateProvider AuthenticationStateProvider
-@inject IWebHostEnvironment WebHostEnvironment
+@inject Cloudinary CloudinaryService
+
 @rendermode InteractiveServer
 @attribute [Authorize]
 
@@ -101,24 +104,22 @@
 
         if (selectedImage != null)
         {
-            var extension = Path.GetExtension(selectedImage.Name).ToLowerInvariant();
+            await using var imageStream = selectedImage.OpenReadStream(MaxImageSize);
 
-            var uploadsFolder = Path.Combine(
-                WebHostEnvironment.WebRootPath,
-                "uploads"
-            );
+            var uploadParams = new ImageUploadParams
+            {
+                File = new FileDescription(selectedImage.Name, imageStream)
+            };
 
-            Directory.CreateDirectory(uploadsFolder);
+            var uploadResult = await CloudinaryService.UploadAsync(uploadParams);
 
-            var fileName = $"{Guid.NewGuid()}{extension}";
-            var fullPath = Path.Combine(uploadsFolder, fileName);
+            if (uploadResult.Error != null)
+            {
+                message = "Image upload failed: " + uploadResult.Error.Message;
+                return;
+            }
 
-            await using var fileStream = new FileStream(fullPath, FileMode.CreateNew);
-
-            await selectedImage.OpenReadStream(MaxImageSize)
-                .CopyToAsync(fileStream);
-
-            imagePath = $"/uploads/{fileName}";
+            imagePath = uploadResult.SecureUrl?.ToString();
         }
 
         /*Product fields. The seller is the current user, and the status is set to pending for admin approval*/

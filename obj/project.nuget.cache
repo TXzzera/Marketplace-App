@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "Ohu0wMbknzw=",
+  "dgSpecHash": "fA8FUzzbZaw=",
   "success": true,
   "projectFilePath": "C:\\Users\\bruno\\OneDrive\\Desktop\\Meus projetos\\Marketplace App\\Marketplace App.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\bruno\\.nuget\\packages\\cloudinarydotnet\\1.29.3\\cloudinarydotnet.1.29.3.nupkg.sha512",
     "C:\\Users\\bruno\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\bruno\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.15\\microsoft.aspnetcore.app.internal.assets.10.0.15.nupkg.sha512",
     "C:\\Users\\bruno\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.16\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.16.nupkg.sha512",

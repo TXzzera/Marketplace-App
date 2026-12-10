@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("f878ac03-6490-4a83-b83e-ff86aff38ee1")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("Marketplace_App")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3b1e3a14dbbd76e79ce5fd3fd8bd7df1a27fad5a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+814c6451792b1b97efee3c6f8ef97483fbc3b5ee")]
 [assembly: System.Reflection.AssemblyProductAttribute("Marketplace_App")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Marketplace_App")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

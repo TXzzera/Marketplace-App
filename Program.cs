@@ -4,6 +4,7 @@ using Marketplace_App.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Marketplace_App.Models;
+using CloudinaryDotNet;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,6 +41,19 @@ builder.Services.AddRazorPages(options =>
     options.RootDirectory = "/Authentication";
 });
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+
+builder.Services.AddSingleton<Cloudinary>(serviceProvider =>
+{
+    var configuration = serviceProvider.GetRequiredService<IConfiguration>();
+
+    var account = new Account(
+        configuration["Cloudinary:CloudName"],
+        configuration["Cloudinary:ApiKey"],
+        configuration["Cloudinary:ApiSecret"]
+    );
+
+    return new Cloudinary(account);
+});
 
 var app = builder.Build();
 

@@ -62,7 +62,7 @@ else
             }
 
             <div class="product-details-price">
-                @product.Price.ToString("C")
+                @product.Price.ToString("C", new System.Globalization.CultureInfo("en-US"))
             </div>
 
             <div class="product-description-section">
