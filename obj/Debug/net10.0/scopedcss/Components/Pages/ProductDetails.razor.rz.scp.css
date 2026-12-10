@@ -173,6 +173,25 @@
     margin-top: 24px;
 }
 
+.delete-product-action[b-dkqqxagduy] {
+    margin: 20px 0;
+}
+
+.delete-button[b-dkqqxagduy] {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.delete-button:hover[b-dkqqxagduy] {
+    background: #b91c1c;
+}
+
 .whatsapp-button[b-dkqqxagduy] {
     display: inline-flex;
     align-items: center;

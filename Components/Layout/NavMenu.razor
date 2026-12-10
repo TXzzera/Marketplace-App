@@ -5,7 +5,12 @@
 <nav class="site-nav" aria-label="Main navigation">
     <a class="brand" href="/" aria-label="Right Offer - Home">Right Offer</a>
 
-    <div class="nav-links">
+    <button class="menu-toggle"@onclick="ToggleMenu"aria-label="Toggle navigation menu"aria-expanded="@isMenuOpen"aria-controls="navigation-links">☰</button>
+
+    <div id="navigation-links"
+         class="nav-links @(isMenuOpen ? "open" : "")"
+         @onclick="CloseMenu">
+
         <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
         <NavLink href="/products">Products</NavLink>
 
@@ -17,6 +22,8 @@
 
         <AuthorizeView>
             <Authorized>
+                <NavLink href="/my-account">My Account</NavLink>
+
                 <form method="post" action="/Account/Logout" class="logout-form">
                     <AntiforgeryToken />
                     <button type="submit" class="logout-button">Logout</button>
@@ -30,3 +37,17 @@
         </AuthorizeView>
     </div>
 </nav>
+
+@code {
+    private bool isMenuOpen = false;
+
+    private void ToggleMenu()
+    {
+        isMenuOpen = !isMenuOpen;
+    }
+
+    private void CloseMenu()
+    {
+        isMenuOpen = false;
+    }
+}

@@ -57,3 +57,76 @@
 .logout-button:hover {
     color: #991b1b;
 }
+
+/* hamburger button (hidden on desktop) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* mobile*/
+
+@media (max-width: 768px) {
+
+    .site-nav {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+    }
+
+    .brand {
+        order: 1;
+        margin-right: auto;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 2;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        order: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 0 0 100%;
+        width: 100%;
+        gap: 1.2rem;
+
+        max-height: 0;
+        padding: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+
+        transition:
+            max-height 0.3s ease,
+            opacity 0.2s ease,
+            transform 0.3s ease,
+            padding 0.3s ease,
+            visibility 0.3s;
+    }
+
+    .nav-links.open {
+        max-height: 350px;
+        padding: 1.5rem 0 0.5rem;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .logout-form {
+        width: fit-content;
+    }
+}
