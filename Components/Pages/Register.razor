@@ -77,6 +77,7 @@
     private RegisterModel registerModel = new();
     private string statusMessage = string.Empty;
 
+    /* Handles the registration process when the form is submitted.*/
     private async Task HandleRegister()
     {
         var user = new ApplicationUser
@@ -88,7 +89,6 @@
         };
 
         var result = await UserManager.CreateAsync(user, registerModel.Password);
-        Console.WriteLine($"Registered phone: {user.PhoneNumber}");
 
         if (result.Succeeded)
         {
