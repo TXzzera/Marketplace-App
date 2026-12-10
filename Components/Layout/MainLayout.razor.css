@@ -1,4 +1,4 @@
-
+/*base main design*/
 .page {
     min-height: 100vh;
     display: flex;
@@ -32,4 +32,35 @@ main {
     position: absolute;
     right: 0.75rem;
     top: 0.5rem;
+}
+
+.site-footer {
+    background-color: #032E03;
+    color: white;
+    text-align: center;
+    padding: 28px 20px;
+    margin-top: 40px;
+}
+
+.site-footer h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: white;
+}
+
+.site-footer p {
+    color: #D1E7D1;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        padding: 24px 16px;
+    }
+
+    .site-footer p {
+        font-size: 0.75rem;
+    }
 }

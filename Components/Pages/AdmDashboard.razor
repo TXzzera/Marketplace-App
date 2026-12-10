@@ -73,9 +73,9 @@
                                 @product.Price.ToString("C")
                             </p>
 
-                            <p>
+                           <p>
                                 <strong>Category:</strong>
-                                @product.Category
+                                @GetCategoryName(product.Category)
                             </p>
                         </div>
 
@@ -96,11 +96,11 @@
 
 @code {
     private List<Product>? products;
-
     private int pendingCount;
     private int approvedCount;
     private int rejectedCount;
 
+    <!-- Products Status and Data -->
     protected override async Task OnInitializedAsync()
     {
         pendingCount = await DbContext.Products
@@ -117,5 +117,19 @@
             .Where(p => p.Status == ProductStatus.Pending)
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync();
+    }
+
+    <!-- Adjust Category Names -->
+    private string GetCategoryName(ProductCategory category)
+    {
+        return category switch
+        {
+            ProductCategory.HomeAndKitchen => "Home and Kitchen",
+            ProductCategory.ArtsAndCrafts => "Arts and Crafts",
+            ProductCategory.SportsAndOutdoors => "Sports and Outdoors",
+            ProductCategory.ToysAndHobbies => "Toys and Hobbies",
+            ProductCategory.BeautyAndPersonalCare => "Beauty and Personal Care",
+            _ => category.ToString()
+        };
     }
 }

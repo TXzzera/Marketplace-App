@@ -168,6 +168,8 @@ else
             _ => category.ToString()
         };
     }
+
+    /*Check if the current user is an administrator*/
     private async Task<bool> IsAdminAsync()
     {
         var authState = await AuthenticationStateProvider
@@ -176,6 +178,8 @@ else
         return authState.User.Identity?.IsAuthenticated == true
             && authState.User.IsInRole("Admin");
     }
+
+    /*Approve the product if the current user is an administrator*/
     private async Task ApproveProduct()
     {
         if (!await IsAdminAsync())
@@ -188,6 +192,7 @@ else
         Navigation.NavigateTo("/admin");
     }
 
+    /*Reject the product if the current user is an administrator*/
     private async Task RejectProduct()
     {
 
@@ -200,6 +205,8 @@ else
         await DbContext.SaveChangesAsync();
         Navigation.NavigateTo("/admin");
     }
+
+    /*Delete the product if the current user is the owner or an administrator, with a confirmation prompt*/
 
     private async Task DeleteProduct()
     {
@@ -229,6 +236,7 @@ else
         Navigation.NavigateTo("/products");
     }
 
+    /*redirect the user to WhatsApp with a pre-filled message to contact the seller about the product*/
     private string GetWhatsAppLink()
     {
         var phone = new string(

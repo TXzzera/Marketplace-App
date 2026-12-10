@@ -221,5 +221,5 @@ C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\ms6ub0r2z3-{0}-lmndyep57b-lmndyep57b.gz
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\MyAccount.razor.rz.scp.css
 C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\scopedcss\Components\Pages\AdmDashboard.razor.rz.scp.css
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\hamzilq22r-{0}-rdxmmbc8he-rdxmmbc8he.gz
-C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\xivwosvxxr-{0}-rdxmmbc8he-rdxmmbc8he.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\hamzilq22r-{0}-syj6z9pehe-syj6z9pehe.gz
+C:\Users\bruno\OneDrive\Desktop\Meus projetos\Marketplace App\obj\Debug\net10.0\compressed\xivwosvxxr-{0}-syj6z9pehe-syj6z9pehe.gz

@@ -1,3 +1,4 @@
+/* homepage design*/
 .hero {
     background: linear-gradient(135deg, #B9D8B8, #E5F0E3);
     border-radius: 16px;
@@ -48,6 +49,12 @@
 
 .featured-products {
     padding: 12px 0 40px;
+}
+
+.featured-products-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
 }
 
 .section-heading {

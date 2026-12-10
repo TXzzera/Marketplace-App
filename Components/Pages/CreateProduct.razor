@@ -58,7 +58,7 @@
                              @bind-Value="product.Category">
                     @foreach (var category in Enum.GetValues<ProductCategory>())
                     {
-                        <option value="@category">@category</option>
+                        <option value="@category">@GetCategoryName(category)</option>
                     }
                 </InputSelect>
             </div>
@@ -83,6 +83,8 @@
     private CreateProductModel product = new();
 
     private string message = string.Empty;
+
+    /*An user just can publish a product if he is logged in*/
 
     private async Task RegisterProduct()
     {
@@ -119,6 +121,7 @@
             imagePath = $"/uploads/{fileName}";
         }
 
+        /*Product fields. The seller is the current user, and the status is set to pending for admin approval*/
         var newProduct = new Product
         {
             Title = product.Title,
@@ -153,5 +156,18 @@
             selectedImage = null;
             message = "Invalid image. Use JPG, PNG or WEBP, up to 5 MB.";
         }
+    }
+
+    private string GetCategoryName(ProductCategory category)
+    {
+        return category switch
+        {
+            ProductCategory.HomeAndKitchen => "Home and Kitchen",
+            ProductCategory.ArtsAndCrafts => "Arts and Crafts",
+            ProductCategory.SportsAndOutdoors => "Sports and Outdoors",
+            ProductCategory.ToysAndHobbies => "Toys and Hobbies",
+            ProductCategory.BeautyAndPersonalCare => "Beauty and Personal Care",
+            _ => category.ToString()
+        };
     }
 }

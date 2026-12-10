@@ -22,30 +22,8 @@
 
 <section class="featured-products">
     <div class="section-heading">
-        <h2>Discover Products</h2>
-        <p>Explore offers from independent sellers</p>
-    </div>
-
-    <div class="search-filters">
-        <div class="search-field">
-            <label for="product-search">Search products</label>
-            <input id="product-search"
-                   type="search"
-                   placeholder="What are you looking for?"
-                   @bind="searchTerm"
-                   @bind:event="oninput" />
-        </div>
-
-        <div class="category-field">
-            <label for="category-filter">Category</label>
-            <select id="category-filter" @bind="selectedCategory">
-                <option value="">All Categories</option>
-                @foreach (var category in Enum.GetValues<ProductCategory>())
-                {
-                    <option value="@category">@GetCategoryName(category)</option>
-                }
-            </select>
-        </div>
+        <h2>Featured Products</h2>
+        <p>Discover some of the latest offers from independent sellers.</p>
     </div>
 
     @if (products == null)
@@ -59,26 +37,20 @@
             <p>Check back later for new offers.</p>
         </div>
     }
-    else if (FilteredProducts.Count == 0)
-    {
-        <div class="empty-products">
-            <h3>No products found</h3>
-            <p>Try another search term or category.</p>
-        </div>
-    }
     else
     {
         <div class="product-grid">
-            @foreach (var product in FilteredProducts)
+            @foreach (var product in products)
             {
                 <article class="product-card">
                     @if (!string.IsNullOrEmpty(product.ImagePath))
                     {
                         <img src="@product.ImagePath"
-                            alt="@product.Title"
-                            class="product-image"
-                            loading="lazy" />
+                             alt="@product.Title"
+                             class="product-image"
+                             loading="lazy" />
                     }
+
                     <div class="product-card-content">
                         <span class="product-category">
                             @GetCategoryName(product.Category)
@@ -105,6 +77,10 @@
             }
         </div>
     }
+
+    <div class="featured-products-link">
+        <a href="/products" class="hero-button">View All Products</a>
+    </div>
 </section>
 
 
@@ -121,34 +97,8 @@
     </div>
 </section>
 
-
-
 @code {
     private List<Product>? products;
-    private string searchTerm = string.Empty;
-    private string selectedCategory = string.Empty;
-    private List<Product> FilteredProducts
-    {
-        get
-        {
-            var result = products ?? new List<Product>();
-
-            if (!string.IsNullOrWhiteSpace(searchTerm))
-            {
-                result = result
-                    .Where(p => p.Title.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
-                    .ToList();
-            }
-
-            if (!string.IsNullOrEmpty(selectedCategory))
-            {
-                result = result
-                    .Where(p => p.Category.ToString() == selectedCategory)
-                    .ToList();
-            }
-            return result;
-        }
-    }
 
     private string GetCategoryName(ProductCategory category)
     {
@@ -162,6 +112,8 @@
             _ => category.ToString()
         };
     }
+
+    /*List the 4 latest approved products from the database to display on the home page*/
     protected override async Task OnInitializedAsync()
     {
         products = await DbContext.Products
